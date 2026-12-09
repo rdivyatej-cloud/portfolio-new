@@ -195,90 +195,7 @@ body.ready .fig{opacity:1;transform:translate(-50%,0)}
 @media (min-width:640px) and (max-width:1023.98px){.fig__wm{font-size:8rem}}
 @media (min-width:1024px){.fig__wm{left:auto;right:-1rem;translate:none;bottom:24%;font-size:11rem}}
 .hero__paint{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
-.fig{pointer-events:auto;cursor:pointer}
 .hero__content{pointer-events:none}.hero__content a,.hero__content button,.hero__content .cal,.hero__content [data-h]{pointer-events:auto}
-/* the ability card: a small tag on the photo, and the card itself in a full-screen layer */
-.fig__card{position:absolute;left:8%;bottom:16%;z-index:3;display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:0 1rem;border-radius:999px;
-  border:1px solid rgba(255,255,255,.22);background:rgba(26,24,24,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#F3EEEC;
-  font:600 .8125rem/1 'Onest',ui-sans-serif,system-ui,sans-serif;letter-spacing:.01em;cursor:pointer;box-shadow:0 10px 24px -12px rgba(0,0,0,.6);
-  transition:transform .35s cubic-bezier(.16,1,.3,1),background .25s}
-@media (max-width:1023.98px){.fig__card{bottom:7%;left:4%}}
-.fig:hover .fig__card,.fig__card:focus-visible{transform:translateY(-3px);background:rgba(26,24,24,.88)}
-.holo{position:fixed;inset:0;z-index:118;background:#050404;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
-.holo.on{opacity:1;visibility:visible;transition:opacity .35s ease}
-/* the card's frame stays invisible until it draws the very same loader, then it simply takes over */
-.holo iframe{position:absolute;inset:0;display:block;width:100%;height:100%;border:0;background:#050404;opacity:0;pointer-events:none}
-.holo iframe.up{opacity:1;pointer-events:auto}
-.holo__ld{position:absolute;inset:0;z-index:1;transition:opacity .45s ease,visibility 0s linear .45s}
-.holo__ld.out{opacity:0;visibility:hidden}
-.holo__ld.gone{display:none}
-.holo.on .cl__card{animation:clIn .6s cubic-bezier(.16,1,.3,1) both}
-@keyframes clIn{from{opacity:0;transform:translateY(10px) scale(.96)}}
-.cl{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;background:radial-gradient(60% 48% at 50% 46%,#2a2220 0%,#120f0f 58%,#050404 100%);
-  font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#E8E4E0;-webkit-font-smoothing:antialiased}
-.cl__name{margin:0;font-size:13px;font-weight:600;line-height:1;letter-spacing:.34em;text-indent:.34em;text-transform:uppercase;color:#E8E4E0}
-.cl__line{position:relative;width:clamp(180px,42vw,260px);height:2px;border-radius:2px;background:rgba(232,228,224,.14);overflow:hidden}
-.cl__line i{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,#a98747,#D6B26E 60%,#efdfb2);transform-origin:0 50%;
-  transform:scaleX(var(--p,0));transition:transform .45s ease}
-.cl__row{display:flex;justify-content:space-between;width:clamp(180px,42vw,260px);margin:0;font:500 10.5px/1 ui-monospace,'SF Mono',Menlo,Consolas,monospace;letter-spacing:.16em;text-transform:uppercase;color:rgba(232,228,224,.6)}
-.cl__row b,.cl__row #ld-pct{font-weight:600;letter-spacing:.16em;color:#D6B26E}
-@media (prefers-reduced-motion:reduce){.cl__line i{transition:none}}
-/* the ability card: the same art the 3D scene used, as layers that part and catch the light */
-.holo__lite{position:absolute;inset:0;z-index:2;display:grid;place-content:center;justify-items:center;gap:1.5rem;background:radial-gradient(60% 48% at 50% 46%,#2a2220 0%,#120f0f 58%,#050404 100%);opacity:0;transition:opacity .5s ease}
-.holo__lite.in{opacity:1}
-.holo__lite .hc{transform:translateY(18px) scale(.96);transition:transform .9s cubic-bezier(.16,1,.3,1)}
-.holo__lite.in .hc{transform:none}
-.hc{position:relative;width:min(84vw,calc(80svh * .716),34rem);aspect-ratio:1040/1452;padding:0;border:0;background:none;cursor:pointer;
-  perspective:1100px;touch-action:none;-webkit-tap-highlight-color:transparent;
-  --rx:0deg;--ry:0deg;--px:0;--py:0;--lift:0}
-/* the warm light the card sits in. Everything that moves below moves by transform alone:
-   sliding a gradient's position would repaint the whole card on every frame, which is what
-   made the old card cost more than it looked like it should. */
-.hc__aura{position:absolute;inset:-18% -16%;z-index:0;pointer-events:none;opacity:calc(.62 + var(--lift) * .38);
-  background:radial-gradient(54% 44% at 50% 44%,rgba(230,176,110,.4),rgba(154,98,74,.14) 44%,transparent 70%)}
-.hc__in{position:absolute;inset:0;z-index:1;transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .85s cubic-bezier(.16,1,.3,1)}
-.hc.flip .hc__in{transform:rotateX(var(--rx)) rotateY(calc(180deg + var(--ry)))}
-.hc.live .hc__in{transition:transform .5s cubic-bezier(.16,1,.3,1)}
-.hc__face{position:absolute;inset:0;border-radius:4.2%/3%;overflow:hidden;isolation:isolate;backface-visibility:hidden;-webkit-backface-visibility:hidden;
-  box-shadow:0 34px 70px -26px rgba(0,0,0,.9),0 4px 14px -6px rgba(0,0,0,.55)}
-.hc__back{transform:rotateY(180deg)}
-.hc__plate,.hc__backimg{position:absolute;inset:0;display:block;width:100%;height:100%}
-/* the portrait window: two layers drifting at different speeds, which is what reads as depth */
-.hc__win{position:absolute;left:8.41%;top:14.8%;width:83.18%;height:36.4%;overflow:hidden}
-.hc__win img{position:absolute;left:-8%;top:-8%;width:116%;height:116%;display:block}
-.hc__bg{transform:translate3d(calc(var(--px) * 4.4%),calc(var(--py) * 4.4%),0) scale(1.015)}
-.hc__sub{transform:translate3d(calc(var(--px) * 1.7%),calc(var(--py) * 1.7%),0)}
-.hc__wsh{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 22px rgba(0,0,0,.45);mix-blend-mode:soft-light;
-  background:linear-gradient(100deg,rgba(255,236,206,.16),transparent 42%)}
-/* the foil, the gilt and the specular: each is a window with an oversized sheet inside it,
-   and only the sheet moves, so a frame costs a transform rather than a repaint */
-.hc__foil,.hc__sheen,.hc__glare{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.hc__foil::before,.hc__sheen::before,.hc__glare::before{content:'';position:absolute;display:block}
-.hc__foil{mix-blend-mode:color-dodge;opacity:calc(.2 + var(--lift) * .22);
-  -webkit-mask-image:url(card/body.webp);mask-image:url(card/body.webp);-webkit-mask-size:100% 100%;mask-size:100% 100%}
-.hc__foil::before{inset:-12% -80%;transform:translate3d(calc(var(--px) * -22%),0,0);
-  background:linear-gradient(112deg,transparent 28%,rgba(255,104,170,.4) 40%,rgba(255,214,120,.46) 48%,rgba(120,226,255,.4) 56%,transparent 68%)}
-.hc__back .hc__foil{-webkit-mask-image:none;mask-image:none;mix-blend-mode:screen;opacity:calc(.2 + var(--lift) * .22)}
-.hc__back .hc__foil::before{background:linear-gradient(108deg,transparent 30%,rgba(196,142,86,.3) 43%,rgba(255,221,166,.42) 50%,rgba(178,134,92,.3) 57%,transparent 70%)}
-/* the gilt: only the gold and cream catch this one, through a mask cut from the card itself */
-.hc__sheen{mix-blend-mode:screen;opacity:calc(.34 + var(--lift) * .34);
-  -webkit-mask-image:url(card/sheen.webp);mask-image:url(card/sheen.webp);-webkit-mask-size:100% 100%;mask-size:100% 100%}
-.hc__sheen::before{inset:0 -100%;transform:translate3d(calc(var(--px) * 26%),0,0);
-  background:linear-gradient(100deg,transparent 41%,rgba(255,243,212,1) 49%,rgba(255,224,164,.42) 55%,transparent 62%)}
-.hc__glare{mix-blend-mode:soft-light}
-.hc__glare::before{inset:-50%;transform:translate3d(calc(var(--px) * 23%),calc(var(--py) * 21%),0);
-  background:radial-gradient(21% 16% at 50% 44%,rgba(255,251,238,.55),rgba(255,248,230,.12) 44%,transparent 72%)}
-.hc__rim{position:absolute;inset:0;pointer-events:none;border-radius:inherit;
-  box-shadow:inset 0 0 0 1px rgba(255,226,170,.3),inset 0 0 26px -6px rgba(0,0,0,.55);
-  background:linear-gradient(102deg,rgba(0,0,0,.22),transparent 34%,transparent 66%,rgba(0,0,0,.26))}
-.hc__hint{font:500 .6875rem/1 ui-monospace,'SF Mono',Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:rgba(232,228,224,.6)}
-.hc__ht{display:none}
-@media (hover:none){.hc__hm{display:none}.hc__ht{display:inline}}
-@media (prefers-reduced-motion:reduce){.hl__shine{animation:none}.hc__in{transition:transform .4s ease}}
-.holo__x{position:absolute;top:max(1rem,env(safe-area-inset-top));right:max(1rem,env(safe-area-inset-right));z-index:2;display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:0 1rem;
-  border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(20,18,18,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#F3EEEC;font:600 .8125rem/1 'Onest',ui-sans-serif,system-ui,sans-serif;cursor:pointer}
-.holo__x:hover{background:rgba(40,36,36,.8)}
-.holo__x svg{width:1rem;height:1rem}
 .fig img,.fig canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%}
 .fig canvas{pointer-events:none}
 
@@ -1037,7 +954,6 @@ if(m<=2||c<=2||s)document.documentElement.classList.add('lite');})();
       <div class="fig" id="fig">
         <img id="figBase" src="images/profile_bw.jpg" style="object-fit:cover; filter: grayscale(100%) contrast(1.05);" alt="" decoding="async" fetchpriority="high" aria-hidden="true">
         <canvas id="figCanvas" aria-hidden="true"></canvas>
-        <button class="fig__card" id="holoOpen" aria-haspopup="dialog" aria-controls="holo">My ability card</button>
       </div>
     </div>
 
@@ -1375,16 +1291,6 @@ if(m<=2||c<=2||s)document.documentElement.classList.add('lite');})();
     <span>Local time<span data-navtime></span></span>
     <button id="navStart" style="min-height:44px">Hire me →</button>
   </div>
-</div>
-
-<!-- ============ Ability card ============ -->
-<div class="holo" id="holo" role="dialog" aria-modal="true" aria-label="Divyatej's ability card" hidden>
-  <div class="holo__ld" id="holoLd" aria-hidden="true"><div class="cl" aria-hidden="true"><p class="cl__name">Divyatej Rallapalli</p><div class="cl__line"><i></i></div><p class="cl__row"><span>Loading the card</span><b id="holoPct">0%</b></p></div></div>
-  <div class="holo__lite" id="holoLite" hidden>
-    <button class="hc" id="hc" aria-label="Flip the card"><i class="hc__aura"></i><span class="hc__in"><span class="hc__face hc__front"><span class="hc__win"><img class="hc__bg" src="card/win_bg.webp" loading="lazy" alt="" decoding="async"><img class="hc__sub" src="card/win_sub.webp" loading="lazy" alt="" decoding="async"><i class="hc__wsh"></i></span><img class="hc__plate" src="card/plate.webp" loading="lazy" alt="Divyatej Rallapalli's ability card: Backend Systems 95, AI & LLMs 90, APIs & Databases 90, Cybersecurity 85." decoding="async"><i class="hc__foil"></i><i class="hc__sheen"></i><i class="hc__glare"></i><i class="hc__rim"></i></span><span class="hc__face hc__back"><img class="hc__backimg" src="card/back.webp" loading="lazy" alt="" decoding="async"><i class="hc__foil"></i><i class="hc__glare"></i><i class="hc__rim"></i></span></span></button>
-    <p class="hc__hint"><span class="hc__hm">Move across the card</span><span class="hc__ht">Tilt or drag it</span> · tap to flip</p>
-  </div>
-  <button class="holo__x" id="holoClose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>Close</button>
 </div>
 
 <!-- ============ RequestModal ============ -->
@@ -2846,142 +2752,6 @@ if (['#works', '#about', '#contact'].includes(location.hash)){
       { rootMargin: '-45% 0px -45% 0px' });
     ['home', 'works', 'about'].forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
   }, { once: true });
-})();
-
-/* ---------- Ability card: the ThreeUI holo card where the device can carry it, a light CSS card where it can't ---------- */
-(() => {
-  const layer = $('#holo'), open = $('#holoOpen'), fig = $('#fig');
-  if (!layer || !open) return;
-  const SRC = 'ability-card/';
-  const ld = $('#holoLd'), pct = $('#holoPct'), lite = $('#holoLite'), hc = $('#hc');
-  const n = navigator;
-  // the ThreeUI card is the card, on every device. It may take a moment to load, and it is allowed to.
-  // The layered CSS card below is kept for one case only: a browser with no WebGL at all, or an engine that fails outright.
-  const hasGL = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } })();
-  let frame = null, back = null, timer = 0, isOpen = false, useLite = !hasGL, liteReady = null, openT = 0, handing = false;
-  const progress = p => { ld.style.setProperty('--p', p); pct.textContent = Math.round(p * 100) + '%'; };
-  // the light card's faces, decoded before it is shown so it never appears half-drawn
-  // the faces are marked lazy so their weight never lands on a visit that gets the 3D card;
-  // asking for them switches them on and waits for them to decode
-  const decodeLite = () => liteReady || (liteReady = Promise.all([...lite.querySelectorAll('img')].map(im => {
-    im.loading = 'eager';
-    return im.decode ? im.decode().catch(() => {}) : Promise.resolve();
-  })));
-  function showLite(){
-    if (!isOpen) return;
-    useLite = true; clearTimeout(timer);
-    lite.hidden = false; lite.classList.remove('in');
-    let creep = .15; progress(.15); const cr = setInterval(() => { creep = Math.min(.95, creep + .25); if (!ld.classList.contains('gone')) progress(creep); }, 40);
-    decodeLite().then(() => {
-      clearInterval(cr); if (!isOpen) return;
-      progress(1);
-      setTimeout(() => {
-        if (!isOpen) return;
-        lite.classList.add('in'); ld.classList.add('out');
-        hc.classList.remove('flip', 'live'); spin(true);
-        setTimeout(() => { if (frame){ frame.remove(); frame = null; } }, 520);   // the 3D card leaves only once the light one covers it
-        setTimeout(() => hc.focus({ preventScroll: true }), 360);
-      }, 260);   // the outline finishes drawing before the card replaces it
-    });
-  }
-  function show(){
-    if (isOpen) return; isOpen = true; openT = performance.now(); handing = false;
-    back = document.activeElement;
-    layer.hidden = false; stopScroll();
-    ld.classList.remove('out', 'gone'); progress(0); lite.hidden = true; lite.classList.remove('in');
-    (function(){var d=-(Date.now()%2400)+'ms';document.querySelectorAll('.cl__shine').forEach(function(e){e.style.animationDelay=d;});})();
-    requestAnimationFrame(() => layer.classList.add('on'));
-    showLite(); return;
-    if (useLite){ showLite(); return; }
-    frame = document.createElement('iframe');
-    frame.title = "Divyatej Rallapalli's ability card";
-    frame.setAttribute('sandbox', 'allow-scripts');   // the claude.ai viewer only loads its own files into a same-origin frame
-    frame.loading = 'eager';
-    if (window.__ONEFILE && window.__ONEFILE.holo) frame.srcdoc = window.__ONEFILE.holo; else frame.src = SRC;
-    layer.appendChild(frame);
-    // a long rope on the web, where everything the card needs sits next to it; shorter in the single
-    // file, whose engine comes from the network and so can simply be out of reach
-    timer = setTimeout(showLite, window.__ONEFILE ? 15000 : 45000);
-  }
-  function hide(){
-    if (!isOpen) return; isOpen = false;
-    clearTimeout(timer); spin(false); held = false; tx = ty = 0;
-    layer.classList.remove('on');
-    const f = frame; frame = null;
-    setTimeout(() => { f && f.remove(); lite.hidden = true; lite.classList.remove('in'); layer.hidden = true; }, 360);   // unmounted: nothing keeps rendering
-    startScroll(); back?.focus?.({ preventScroll: true });
-  }
-  addEventListener('message', e => {
-    const m = e.data || {};
-    if (!m.holo || !frame || e.source !== frame.contentWindow) return;   // only the card's own frame can talk to this layer
-    if (m.holo === 'close') return hide();
-    if (!frame || !isOpen || useLite) return;
-    // the frame now draws the same loader itself: show it and step aside, with no visible change
-    if ((m.holo === 'up' || m.holo === 'progress') && !frame.classList.contains('up') && !handing){
-      handing = true; const f = frame;                                      // after the loader's own entrance has settled
-      setTimeout(() => { if (frame !== f || useLite) return; f.classList.add('up'); requestAnimationFrame(() => { if (frame === f && !useLite) ld.classList.add('gone'); }); }, Math.max(0, 680 - (performance.now() - openT)));
-    }
-    if (m.holo === 'progress') progress(Math.max(.02, m.p || 0));
-    if (m.holo === 'ready'){ clearTimeout(timer); setTimeout(() => frame && frame.focus(), 400); }
-    if (m.holo === 'fail'){ ld.classList.remove('gone'); ld.classList.add('out'); showLite(); }   // the engine could not start at all: the layered card takes over
-  });
-  // warm the card's images in the background once the page is idle, so opening it is instant
-  (window.requestIdleCallback || (f => setTimeout(f, 2500)))(() => { if (useLite) decodeLite(); }, { timeout: 4000 });
-
-  /* the card's motion: it leans toward the pointer, follows a finger, answers the phone's own tilt,
-     and keeps a slow sway of its own when nobody is touching it. One loop, only while the card is up. */
-  const RX = 11, RY = 14;
-  const calm = matchMedia('(prefers-reduced-motion:reduce)');
-  let tx = 0, ty = 0, cx = 0, cy = 0, held = false, loop = 0, t0 = 0;
-  function step(now){
-    const sway = (held || calm.matches) ? 0 : 1;
-    const t = (now - t0) / 1000;
-    cx += ((tx + sway * Math.sin(t * .62) * .34) - cx) * .12;
-    cy += ((ty + sway * Math.sin(t * .47 + 1.1) * .22) - cy) * .12;
-    const S = hc.style;
-    S.setProperty('--px', cx.toFixed(4)); S.setProperty('--py', cy.toFixed(4));
-    S.setProperty('--ry', (cx * RY).toFixed(2) + 'deg'); S.setProperty('--rx', (-cy * RX).toFixed(2) + 'deg');
-    S.setProperty('--lift', Math.min(1, Math.hypot(cx, cy) * 1.3).toFixed(3));
-    loop = requestAnimationFrame(step);
-  }
-  const spin = on => { cancelAnimationFrame(loop); loop = 0; if (on){ t0 = performance.now(); loop = requestAnimationFrame(step); } };
-  const clamp = v => Math.max(-1, Math.min(1, v));
-  lite.addEventListener('pointermove', e => {
-    const r = hc.getBoundingClientRect(); if (!r.width) return;
-    const u = (e.clientX - r.left) / r.width, v = (e.clientY - r.top) / r.height;
-    if (u < -.4 || u > 1.4 || v < -.35 || v > 1.35){ held = false; tx = ty = 0; return; }
-    held = true; hc.classList.add('live'); tx = clamp((u - .5) * 2); ty = clamp((v - .5) * 2);
-  }, { passive: true });
-  lite.addEventListener('pointerleave', () => { held = false; tx = ty = 0; });
-  // a tap flips it; a drag only turns it
-  let from = null;
-  hc.addEventListener('pointerdown', e => { from = [e.clientX, e.clientY]; try { hc.setPointerCapture(e.pointerId); } catch (err) {} });
-  hc.addEventListener('pointerup', e => {
-    if (from && Math.hypot(e.clientX - from[0], e.clientY - from[1]) < 9) hc.classList.toggle('flip');
-    from = null;
-  });
-  hc.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); hc.classList.toggle('flip'); } });
-  // phones that report their own tilt move the card without a finger on it
-  addEventListener('deviceorientation', e => {
-    if (held || e.gamma == null || !isOpen) return;
-    tx = clamp(e.gamma / 28); ty = clamp(((e.beta == null ? 45 : e.beta) - 45) / 30);
-  });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) spin(false); else if (isOpen && useLite) spin(true); });
-  open.addEventListener('click', e => { e.stopPropagation(); show(); });
-  fig.addEventListener('click', e => { if (!e.target.closest('.fig__card')) show(); });
-  $('#holoClose').addEventListener('click', hide);
-  addEventListener('keydown', e => {
-    if (!isOpen) return;
-    if (e.key === 'Escape') return hide();
-    if (e.key !== 'Tab') return;
-    // the card layer covers the page, so Tab stays on the card and its close button
-    const f = [...layer.querySelectorAll(FOCUSABLE)].filter(n => n.offsetWidth || n.offsetHeight || n.getClientRects().length);
-    if (!f.length) return;
-    const first = f[0], last = f[f.length - 1];
-    if (!layer.contains(document.activeElement)){ e.preventDefault(); first.focus(); return; }
-    if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
-    else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
-  });
 })();
 
 /* ---------- Lenis smooth scroll ---------- */
