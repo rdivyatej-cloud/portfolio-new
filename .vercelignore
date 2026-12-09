@@ -1,0 +1,7 @@
+.git
+.github
+.vscode
+.vercel
+.env*
+serve.js
+cv_text.txt
